@@ -1,0 +1,301 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const experiencias = [
+    {
+        title: "Eco-Senderismo Guiado",
+        description:
+            "Recorre senderos milenarios con nuestros guías expertos y descubre la rica biodiversidad flora y fauna de la región. Incluye equipo y snack en la cima.",
+        icon: "🥾",
+        duration: "4 horas",
+        image: "https://images.pexels.com/photos/1365425/pexels-photo-1365425.jpeg?auto=compress&cs=tinysrgb&w=800",
+    },
+    {
+        title: "Circuito de Spa Termal",
+        description:
+            "Desconecta completamente en nuestro circuito de aguas termales naturales. Finaliza con un masaje de piedras calientes o barro volcánico.",
+        icon: "🧖‍♂️",
+        duration: "Día Completo",
+        image: "https://images.pexels.com/photos/6620950/pexels-photo-6620950.jpeg?auto=compress&cs=tinysrgb&w=800",
+    },
+    {
+        title: "Cata de Vinos de Altura",
+        description:
+            "Disfruta de una degustación privada de las mejores cepas regionales de alta montaña, maridadas exclusivamente con quesos artesanales e higos.",
+        icon: "🍷",
+        duration: "2 horas",
+        image: "https://images.pexels.com/photos/1123260/pexels-photo-1123260.jpeg?auto=compress&cs=tinysrgb&w=800",
+    },
+    {
+        title: "Kayak en Lago Transparente",
+        description:
+            "Navega las aguas calmas del lago cristalino al amanecer. Una actividad perfecta para meditación y conexión profunda con el entorno natural.",
+        icon: "🛶",
+        duration: "3 horas",
+        image: "https://images.pexels.com/photos/2598835/pexels-photo-2598835.jpeg?auto=compress&cs=tinysrgb&w=800",
+    },
+];
+---
+
+<Layout
+    title="Experiencias y Actividades"
+    description="Conecta con la montaña. Descubre nuestras exclusivas experiencias, desde eco-senderismo y kayak hasta circuitos integrales de spa termal."
+>
+    <main>
+        <header class="page-header">
+            <div class="page-header-bg">
+                <img
+                    src="https://images.pexels.com/photos/803833/pexels-photo-803833.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80"
+                    alt="Paisaje de aventuras"
+                />
+                <div class="overlay"></div>
+            </div>
+            <div class="container header-content animate-on-scroll">
+                <h1>Experiencias Únicas</h1>
+                <p>
+                    Actividades inolvidables para hacer de tu estadía un sueño.
+                    Aventura, bienestar y gastronomía en perfecta armonía.
+                </p>
+            </div>
+        </header>
+
+        <section class="section container animate-on-scroll">
+            <div class="intro-box text-center">
+                <h2>Mucho Más Que Un Hospedaje</h2>
+                <p class="max-w-600 mx-auto">
+                    Nuestro complejo está diseñado no solo para que descanses,
+                    sino para que vivas y respires la magia de la cordillera a
+                    través de nuestros programas seleccionados a mano.
+                </p>
+            </div>
+
+            <div class="experiences-grid">
+                {
+                    experiencias.map((exp, index) => (
+                        <article
+                            class={`exp-card animate-on-scroll ${index % 2 !== 0 ? "exp-card-reverse" : ""}`}
+                        >
+                            <div class="exp-image">
+                                <img
+                                    src={exp.image}
+                                    alt={exp.title}
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="exp-content">
+                                <span class="exp-icon">{exp.icon}</span>
+                                <h3>{exp.title}</h3>
+                                <p>{exp.description}</p>
+                                <div class="exp-footer">
+                                    <span class="duration text-sm mt-md">
+                                        ⏳ Duración: {exp.duration}
+                                    </span>
+                                    <button
+                                        class="btn btn-outline-dark"
+                                        onclick="window.location.href='/contacto'"
+                                    >
+                                        Reservar Cupo
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    ))
+                }
+            </div>
+        </section>
+
+        <!-- Banner motivacional tipo "Plantilla Landscaping" -->
+        <section class="section banner-full mb-0 animate-on-scroll">
+            <div class="container text-center">
+                <h2>Creamos Recuerdos que Perduran</h2>
+                <p>
+                    ¿Buscas una experiencia a medida, como una pedida de mano o
+                    un retiro de yoga? Nos encargamos de todo.
+                </p>
+                <a href="/contacto" class="btn btn-accent btn-lg mt-md"
+                    >Solicitar Experiencia Personalizada</a
+                >
+            </div>
+        </section>
+    </main>
+</Layout>
+
+<style>
+    /* Header Pequeño (Reutilizado visualmente de habitaciones) */
+    .page-header {
+        position: relative;
+        height: 45vh;
+        min-height: 350px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-white);
+        text-align: center;
+    }
+    .page-header-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+    }
+    .page-header-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(20, 30, 10, 0.6);
+    }
+    .header-content {
+        max-width: 800px;
+        padding-top: 5vh;
+    }
+    .header-content h1 {
+        color: var(--color-white);
+        font-size: clamp(2.5rem, 4vw, 4rem);
+        margin-bottom: var(--spacing-sm);
+    }
+    .header-content p {
+        font-size: 1.15rem;
+        opacity: 0.9;
+    }
+
+    /* Layout Base */
+    .text-center {
+        text-align: center;
+    }
+    .mx-auto {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .max-w-600 {
+        max-width: 600px;
+        color: var(--color-text-light);
+    }
+    .mb-0 {
+        margin-bottom: 0 !important;
+    }
+    .mt-md {
+        margin-top: var(--spacing-md);
+    }
+
+    .intro-box {
+        margin-bottom: var(--spacing-xl);
+    }
+
+    /* Tarjetas de Experiencias tipo Layout Asimétrico o Alterno */
+    .experiences-grid {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xl);
+    }
+
+    .exp-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-lg);
+        background: var(--color-white);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        align-items: center;
+    }
+
+    /* Para alternar orden visual (izq/der) */
+    .exp-card-reverse .exp-content {
+        order: -1;
+        padding-left: var(--spacing-xl);
+    }
+    .exp-card-reverse .exp-image {
+        order: 1;
+    }
+
+    .exp-image {
+        height: 100%;
+        min-height: 300px;
+    }
+    .exp-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .exp-content {
+        padding: var(--spacing-lg);
+        padding-right: var(--spacing-xl);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .exp-icon {
+        font-size: 3rem;
+        margin-bottom: var(--spacing-sm);
+        display: block;
+    }
+
+    .exp-content p {
+        color: var(--color-text-light);
+        margin-bottom: var(--spacing-md);
+        line-height: 1.7;
+    }
+
+    .exp-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--spacing-md);
+        border-top: 1px solid #eee;
+        padding-top: var(--spacing-md);
+    }
+
+    .text-sm {
+        font-weight: 500;
+        color: var(--color-primary);
+        font-size: 0.9rem;
+    }
+
+    .btn-outline-dark {
+        background: transparent;
+        border: 1px solid var(--color-primary);
+        color: var(--color-primary);
+    }
+    .btn-outline-dark:hover {
+        background: var(--color-primary-light);
+        border-color: var(--color-primary-light);
+        color: var(--color-white);
+    }
+
+    .banner-full {
+        background-color: var(--color-primary);
+        color: var(--color-white);
+        padding: var(--spacing-xl) 0;
+    }
+    .banner-full h2 {
+        color: var(--color-accent);
+    }
+
+    @media (max-width: 900px) {
+        .exp-card {
+            grid-template-columns: 1fr;
+        }
+
+        .exp-card-reverse .exp-content,
+        .exp-content {
+            order: 0;
+            padding: var(--spacing-lg);
+        }
+        .exp-image {
+            height: 250px;
+            min-height: auto;
+        }
+    }
+</style>

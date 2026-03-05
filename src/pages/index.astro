@@ -1,0 +1,235 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import CardHabitacion from "../components/CardHabitacion.astro";
+---
+
+<Layout title="Inicio">
+	<main>
+		<Hero />
+
+		<section class="section container about-section animate-on-scroll">
+			<div class="about-grid">
+				<div class="about-content">
+					<span class="subtitle">Nuestra Filosofía</span>
+					<h2>Dedicados a la Excelencia Natural</h2>
+					<p>
+						En Refugio Natural, creemos en integrar el diseño
+						arquitectónico con la belleza indomable de la montaña.
+						Nuestro propósito es ofrecer un santuario donde cada
+						detalle ha sido cuidadosamente pensado para ofrecerte
+						calma y desconexión absoluta.
+					</p>
+					<ul class="features-list">
+						<li>✓ Diseño sostenible y ecológico</li>
+						<li>✓ Gastronomía local de alta cocina</li>
+						<li>✓ Spa y tratamientos termales</li>
+					</ul>
+				</div>
+
+				<div class="about-gallery animate-on-scroll">
+					<div class="img-polaroid img-1">
+						<img
+							src="https://images.pexels.com/photos/147411/italy-mountains-dawn-daybreak-147411.jpeg?auto=compress&cs=tinysrgb&w=600"
+							alt="Vista del resort"
+							loading="lazy"
+						/>
+					</div>
+					<div class="img-polaroid img-2">
+						<img
+							src="https://images.pexels.com/photos/1743224/pexels-photo-1743224.jpeg?auto=compress&cs=tinysrgb&w=600"
+							alt="Detalle de habitación"
+							loading="lazy"
+						/>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section bg-light animate-on-scroll">
+			<div class="container">
+				<div class="text-center">
+					<span class="subtitle">Alojamiento</span>
+					<h2>Espacios Diseñados para Tí</h2>
+					<p class="max-w-600 mx-auto">
+						Selecciona el refugio perfecto para tu estancia. Todas
+						nuestras habitaciones cuentan con vistas panorámicas y
+						servicios premium.
+					</p>
+				</div>
+
+				<div class="rooms-grid">
+					<CardHabitacion
+						title="Suite Panorámica"
+						description="Amplia suite de 60m² con ventanales de piso a techo, jacuzzi privado y terraza con vistas ininterrumpidas al valle."
+						price="$350"
+						imageUrl="https://images.unsplash.com/photo-1618773928121-c32242e63f39?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+					/>
+					<CardHabitacion
+						title="Cabaña del Bosque"
+						description="Aislamiento perfecto. Cabaña rústica-chic rodeada de pinos, con chimenea a leña y decoración orgánica cálida."
+						price="$280"
+						imageUrl="https://images.unsplash.com/photo-1587061949409-02df41d5e562?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+					/>
+					<CardHabitacion
+						title="Habitación Deluxe"
+						description="Comodidad y diseño elegante. Ideal para parejas. Incluye acceso exclusivo al circuito termal del spa."
+						price="$190"
+						imageUrl="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+					/>
+				</div>
+			</div>
+		</section>
+
+		<section class="section container cta-section animate-on-scroll">
+			<div class="cta-card">
+				<h2>¿Listo para tu escapada?</h2>
+				<p>
+					Reserva hoy mismo con un 15% de descuento directo aplicando
+					el código NATURE escapadas de fin de semana.
+				</p>
+				<div class="cta-actions">
+					<a href="/contacto" class="btn btn-primary btn-lg"
+						>Reservar Ahora</a
+					>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>
+
+<style>
+	.subtitle {
+		display: block;
+		color: var(--color-accent);
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 1.5px;
+		margin-bottom: var(--spacing-sm);
+		font-size: 0.9rem;
+	}
+
+	.about-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--spacing-xxl);
+		align-items: center;
+	}
+
+	.about-content p {
+		color: var(--color-text-light);
+		font-size: 1.1rem;
+		margin-bottom: var(--spacing-lg);
+	}
+
+	.features-list {
+		list-style: none;
+		color: var(--color-text);
+		font-weight: 500;
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-sm);
+	}
+
+	.about-gallery {
+		position: relative;
+		height: 500px;
+	}
+
+	/* Estilo asimétrico polaroid inspirado en la plantilla */
+	.img-polaroid {
+		position: absolute;
+		background: white;
+		padding: 10px;
+		padding-bottom: 40px;
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+		border-radius: 4px;
+		width: 65%;
+		transition: transform 0.4s ease;
+	}
+
+	.img-polaroid img {
+		border-radius: 2px;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.img-1 {
+		top: 0;
+		left: 0;
+		z-index: 2;
+		transform: rotate(-3deg);
+	}
+
+	.img-2 {
+		bottom: 20px;
+		right: 0;
+		z-index: 1;
+		transform: rotate(5deg);
+	}
+
+	.img-polaroid:hover {
+		z-index: 3;
+		transform: scale(1.05) rotate(0);
+	}
+
+	.bg-light {
+		background-color: var(--color-secondary);
+	}
+
+	.text-center {
+		text-align: center;
+		margin-bottom: var(--spacing-xl);
+	}
+
+	.mx-auto {
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.max-w-600 {
+		max-width: 600px;
+		color: var(--color-text-light);
+	}
+
+	.rooms-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: var(--spacing-lg);
+	}
+
+	.cta-section {
+		padding-top: var(--spacing-lg);
+	}
+
+	.cta-card {
+		background-color: var(--color-primary);
+		color: var(--color-white);
+		padding: var(--spacing-xl);
+		border-radius: 12px;
+		text-align: center;
+		background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233a7339' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+	}
+
+	.cta-card h2 {
+		color: var(--color-accent);
+	}
+
+	.cta-card p {
+		font-size: 1.2rem;
+		max-width: 600px;
+		margin: 0 auto var(--spacing-lg) auto;
+	}
+
+	@media (max-width: 900px) {
+		.about-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.about-gallery {
+			height: 400px;
+			margin-top: var(--spacing-lg);
+		}
+	}
+</style>

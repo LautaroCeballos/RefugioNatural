@@ -1,0 +1,168 @@
+---
+
+---
+
+<header class="header">
+    <div class="container header-content">
+        <a href="/" class="logo">Refugio<br />Natural</a>
+
+        <button class="mobile-menu-btn" aria-label="Abrir menú" id="menuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="/">Inicio</a>
+            <a href="/habitaciones">Habitaciones</a>
+            <a href="/experiencias">Experiencias</a>
+            <a href="/contacto">Contacto</a>
+            <a href="/habitaciones" class="btn btn-primary d-mobile-only"
+                >Reservar Ahora</a
+            >
+        </nav>
+
+        <a href="/habitaciones" class="btn btn-primary d-none-mobile"
+            >Reservar</a
+        >
+    </div>
+</header>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        if (menuBtn && navLinks) {
+            menuBtn.addEventListener("click", () => {
+                menuBtn.classList.toggle("active");
+                navLinks.classList.toggle("active");
+                document.body.style.overflow = navLinks.classList.contains(
+                    "active",
+                )
+                    ? "hidden"
+                    : "";
+            });
+
+            const links = navLinks.querySelectorAll("a");
+            links.forEach((link) => {
+                link.addEventListener("click", () => {
+                    menuBtn.classList.remove("active");
+                    navLinks.classList.remove("active");
+                    document.body.style.overflow = "";
+                });
+            });
+        }
+    });
+</script>
+
+<style>
+    .header {
+        background-color: var(--color-white);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .logo {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        color: var(--color-primary);
+        line-height: 1.1;
+        font-size: 1.25rem;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: var(--spacing-lg);
+    }
+
+    .nav-links a {
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+        color: var(--color-primary);
+    }
+
+    .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        flex-direction: column;
+        gap: 6px;
+        z-index: 1001; /* Sobre el menú abierto */
+    }
+
+    .mobile-menu-btn span {
+        display: block;
+        width: 28px;
+        height: 2px;
+        background-color: var(--color-primary);
+        transition: all 0.3s ease;
+    }
+
+    .d-mobile-only {
+        display: none;
+    }
+
+    @media (max-width: 768px) {
+        .d-none-mobile {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: flex;
+        }
+
+        .nav-links {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            height: 100vh;
+            background-color: var(--color-white);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: right 0.4s cubic-bezier(0.77, 0.2, 0.05, 1);
+            box-shadow: -10px 0 20px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+
+        .nav-links.active {
+            right: 0;
+        }
+
+        .nav-links a {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .d-mobile-only {
+            display: inline-block;
+            margin-top: var(--spacing-lg);
+        }
+
+        /* Animación Hamburguesa a equis (X) */
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+    }
+</style>

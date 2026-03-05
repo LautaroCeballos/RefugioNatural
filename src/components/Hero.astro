@@ -1,0 +1,163 @@
+---
+
+---
+
+<section class="hero">
+    <div class="hero-bg">
+        <img
+            src="https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80"
+            alt="Paisaje montañoso relajante"
+            class="hero-img"
+            decoding="async"
+        />
+        <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container hero-content">
+        <span class="hero-badge">Tu Escape Perfecto</span>
+        <h1 class="hero-title">Refugio Natural<br />en la Montaña</h1>
+        <p class="hero-desc">
+            Descubre un oasis de paz donde el lujo moderno se funde con la
+            serenidad de la naturaleza. Relájate, respira y reconecta.
+        </p>
+
+        <div class="hero-actions">
+            <a href="/habitaciones" class="btn btn-primary btn-lg"
+                >Explorar Espacios</a
+            >
+            <a href="/contacto" class="btn btn-outline btn-lg">Reservar Ahora</a
+            >
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero {
+        position: relative;
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        color: var(--color-white);
+    }
+
+    .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+    }
+
+    .hero-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            to right,
+            rgba(20, 40, 20, 0.8) 0%,
+            rgba(20, 40, 20, 0.4) 100%
+        );
+    }
+
+    .hero-content {
+        max-width: 800px;
+        margin: 0;
+        animation: fadeIn 1s ease-out;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .hero-title {
+        color: var(--color-white);
+        font-size: clamp(3rem, 5vw, 5rem);
+        line-height: 1.1;
+        margin-bottom: var(--spacing-md);
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-desc {
+        font-size: 1.25rem;
+        max-width: 600px;
+        margin-bottom: var(--spacing-lg);
+        opacity: 0.9;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: var(--spacing-md);
+    }
+
+    .btn-lg {
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+    }
+
+    .btn-outline {
+        background: transparent;
+        border: 2px solid var(--color-white);
+        color: var(--color-white);
+    }
+
+    .btn-outline:hover {
+        background: var(--color-white);
+        color: var(--color-text);
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero {
+            min-height: 80vh;
+            text-align: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        .hero-actions {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .btn-lg {
+            width: 100%;
+        }
+    }
+</style>
