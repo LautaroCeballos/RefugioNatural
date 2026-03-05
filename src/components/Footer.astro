@@ -5,7 +5,9 @@ const currentYear = new Date().getFullYear();
 <footer class="footer">
     <div class="container footer-content">
         <div class="footer-brand">
-            <h2 class="logo">Refugio Natural</h2>
+            <a href={import.meta.env.BASE_URL} class="footer-logo"
+                >Refugio Natural</a
+            >
             <p>
                 Tu escape perfecto en la montaña. Donde el lujo se encuentra con
                 la naturaleza en perfecta armonía.
@@ -14,9 +16,12 @@ const currentYear = new Date().getFullYear();
 
         <div class="footer-links">
             <h3>Explorar</h3>
-            <a href="/habitaciones">Habitaciones</a>
-            <a href="/experiencias">Experiencias</a>
-            <a href="/contacto">Contacto</a>
+            <a href={`${import.meta.env.BASE_URL}/habitaciones`}>Habitaciones</a
+            >
+            <a href={`${import.meta.env.BASE_URL}/experiencias`}>Experiencias</a
+            >
+            <a href={`${import.meta.env.BASE_URL}/contacto`}>Contacto</a>
+            <a href={import.meta.env.BASE_URL}>Inicio</a>
         </div>
 
         <div class="footer-contact">

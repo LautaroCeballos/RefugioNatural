@@ -92,7 +92,7 @@ const experiencias = [
                                     </span>
                                     <button
                                         class="btn btn-outline-dark"
-                                        onclick="window.location.href='/contacto'"
+                                        onclick={`window.location.href='${import.meta.env.BASE_URL}/contacto'`}
                                     >
                                         Reservar Cupo
                                     </button>
@@ -112,7 +112,9 @@ const experiencias = [
                     ¿Buscas una experiencia a medida, como una pedida de mano o
                     un retiro de yoga? Nos encargamos de todo.
                 </p>
-                <a href="/contacto" class="btn btn-accent btn-lg mt-md"
+                <a
+                    href={`${import.meta.env.BASE_URL}/contacto`}
+                    class="btn btn-accent btn-lg mt-md"
                     >Solicitar Experiencia Personalizada</a
                 >
             </div>

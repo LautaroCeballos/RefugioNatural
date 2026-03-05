@@ -4,7 +4,7 @@
 
 <header class="header">
     <div class="container header-content">
-        <a href="/" class="logo">Refugio<br />Natural</a>
+        <a href={import.meta.env.BASE_URL} class="logo">Refugio<br />Natural</a>
 
         <button class="mobile-menu-btn" aria-label="Abrir menú" id="menuBtn">
             <span></span>
@@ -13,17 +13,21 @@
         </button>
 
         <nav class="nav-links" id="navLinks">
-            <a href="/">Inicio</a>
-            <a href="/habitaciones">Habitaciones</a>
-            <a href="/experiencias">Experiencias</a>
-            <a href="/contacto">Contacto</a>
-            <a href="/habitaciones" class="btn btn-primary d-mobile-only"
-                >Reservar Ahora</a
+            <a href={import.meta.env.BASE_URL}>Inicio</a>
+            <a href={`${import.meta.env.BASE_URL}/habitaciones`}>Habitaciones</a
+            >
+            <a href={`${import.meta.env.BASE_URL}/experiencias`}>Experiencias</a
+            >
+            <a href={`${import.meta.env.BASE_URL}/contacto`}>Contacto</a>
+            <a
+                href={`${import.meta.env.BASE_URL}/habitaciones`}
+                class="btn btn-primary d-mobile-only">Reservar Ahora</a
             >
         </nav>
 
-        <a href="/habitaciones" class="btn btn-primary d-none-mobile"
-            >Reservar</a
+        <a
+            href={`${import.meta.env.BASE_URL}/habitaciones`}
+            class="btn btn-primary d-none-mobile">Reservar</a
         >
     </div>
 </header>

@@ -20,7 +20,10 @@ const { title, description, price, imageUrl } = Astro.props;
             <span class="price"
                 >{price} <span class="text-sm">/ noche</span></span
             >
-            <a href="/contacto" class="btn btn-primary">Reservar</a>
+            <a
+                href={`${import.meta.env.BASE_URL}/contacto`}
+                class="btn btn-primary">Reservar</a
+            >
         </div>
     </div>
 </article>

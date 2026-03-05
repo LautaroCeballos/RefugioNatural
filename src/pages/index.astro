@@ -89,8 +89,9 @@ import CardHabitacion from "../components/CardHabitacion.astro";
 					el código NATURE escapadas de fin de semana.
 				</p>
 				<div class="cta-actions">
-					<a href="/contacto" class="btn btn-primary btn-lg"
-						>Reservar Ahora</a
+					<a
+						href={`${import.meta.env.BASE_URL}/contacto`}
+						class="btn btn-primary btn-lg">Reservar Ahora</a
 					>
 				</div>
 			</div>
